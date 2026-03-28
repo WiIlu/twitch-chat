@@ -38,19 +38,18 @@ body {
 <body>
 <div id="chat"></div>
 
-<!-- ComfyJS CDN -->
+<!-- ComfyJS -->
 <script src="https://cdn.jsdelivr.net/npm/comfy.js@1.0.0/dist/comfy.min.js"></script>
 
 <script>
-// контейнер чата
 const chat = document.getElementById("chat");
 
-// инициализация ComfyJS для твоего канала
+// Инициализация ComfyJS для твоего канала
 ComfyJS.Init("wiil_u");
 
-// обработка сообщений
+// Обработка сообщений
 ComfyJS.onChat = (user, message, flags, self, extra) => {
-    if(message.startsWith("!")) return; // игнор команд
+    if(message.startsWith("!")) return;
 
     const msg = document.createElement("div");
     msg.className = "message";
@@ -66,7 +65,7 @@ ComfyJS.onChat = (user, message, flags, self, extra) => {
         });
     }
 
-    // текст + эмодзи Twitch, BTTV, 7TV, FFZ
+    // текст + Twitch + BTTV + 7TV + FFZ
     const text = document.createElement("span");
     text.innerHTML = ComfyJS.Util.EmotesToImages(message, extra.messageEmotes);
 
@@ -74,7 +73,7 @@ ComfyJS.onChat = (user, message, flags, self, extra) => {
     msg.appendChild(text);
     chat.appendChild(msg);
 
-    // ограничение сообщений на экране
+    // Лимит сообщений
     if(chat.children.length > 25) chat.removeChild(chat.firstChild);
 };
 </script>
