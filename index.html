@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Twitch Chat Minimal</title>
+<style>
+body {
+  margin: 0;
+  background: transparent;
+  font-family: Arial, sans-serif;
+  overflow: hidden;
+}
+#chat {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100vh;
+  padding: 10px;
+}
+.message {
+  display: flex;
+  align-items: center;
+  margin: 4px 0;
+  font-size: 24px;
+  color: white;
+  text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+.badges img {
+  height: 22px;
+  margin-right: 4px;
+}
+.message img {
+  height: 28px;
+  vertical-align: middle;
+}
+</style>
+</head>
+<body>
+<div id="chat"></div>
+
+<!-- ComfyJS CDN -->
+<script src="https://cdn.jsdelivr.net/npm/comfy.js@1.0.0/dist/comfy.min.js"></script>
+
+<script>
+// контейнер чата
+const chat = document.getElementById("chat");
+
+// инициализация ComfyJS для твоего канала
+ComfyJS.Init("wiil_u");
+
+// обработка сообщений
+ComfyJS.onChat = (user, message, flags, self, extra) => {
+    if(message.startsWith("!")) return; // игнор команд
+
+    const msg = document.createElement("div");
+    msg.className = "message";
+
+    // бейджи
+    const badges = document.createElement("span");
+    badges.className = "badges";
+    if(extra.badges){
+        extra.badges.forEach(badge => {
+            const img = document.createElement("img");
+            img.src = badge.image;
+            badges.appendChild(img);
+        });
+    }
+
+    // текст + эмодзи Twitch, BTTV, 7TV, FFZ
+    const text = document.createElement("span");
+    text.innerHTML = ComfyJS.Util.EmotesToImages(message, extra.messageEmotes);
+
+    msg.appendChild(badges);
+    msg.appendChild(text);
+    chat.appendChild(msg);
+
+    // ограничение сообщений на экране
+    if(chat.children.length > 25) chat.removeChild(chat.firstChild);
+};
+</script>
+</body>
+</html>
